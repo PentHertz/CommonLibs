@@ -135,7 +135,7 @@ bool ReportingTable::create(const char* baseName, unsigned minIndex, unsigned ma
 {
 	size_t sz = strlen(baseName);
 	for (unsigned i = minIndex; i<=maxIndex; i++) {
-		char name[sz+10];
+		char name[sz+16];
 		sprintf(name,"%s.%u",baseName,i);
 		if (!create(name)) return false;
 	}
@@ -144,7 +144,7 @@ bool ReportingTable::create(const char* baseName, unsigned minIndex, unsigned ma
 
 bool ReportingTable::incr(const char* baseName, unsigned index)
 {
-	char name[strlen(baseName)+10];
+	char name[strlen(baseName)+16];
 	sprintf(name,"%s.%u",baseName,index);
 	return incr(name);
 }
@@ -152,7 +152,7 @@ bool ReportingTable::incr(const char* baseName, unsigned index)
 
 bool ReportingTable::max(const char* baseName, unsigned index, unsigned newVal)
 {
-	char name[strlen(baseName)+10];
+	char name[strlen(baseName)+16];
 	sprintf(name,"%s.%u",baseName,index);
 	return max(name,newVal);
 }
@@ -160,7 +160,7 @@ bool ReportingTable::max(const char* baseName, unsigned index, unsigned newVal)
 
 bool ReportingTable::clear(const char* baseName, unsigned index)
 {
-	char name[strlen(baseName)+10];
+	char name[strlen(baseName)+16];
 	sprintf(name,"%s.%u",baseName,index);
 	return clear(name);
 }
